@@ -1,0 +1,78 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For stabilizer state preparation, we improve the depth by tailoring the CNOT structure to the target state.",
+      "id": "claim-1",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ U : LineTableau n,\n    U ∈ Matrix.symplecticGroup (Fin n) (ZMod 2) →\n    ∃ V W : LineTableau n, lineSynthesizable (n + (n + 1) / 2 + 3) V ∧\n      linePreservesZeroStateSubspace W ∧ V = U * W",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c6dd630ee14a5884fd043c1ed230c7fe5cf5fec6",
+  "reading": {
+    "en": {
+      "contribution": "State preparation only needs to preserve the target stabilizer data. Formalizing the depth bound identifies the gain over synthesis of a full operator.",
+      "credit": "Timothée Goubault de Brugière, Ali Javadi-Abhari, Tristan Cam, Simon Martiel, arXiv 2612.39560, version one",
+      "motivation": "Preparation depth for stabilizer states on a line",
+      "statement": "Every $n$-qubit stabilizer state on a line can be prepared from $|0\\rangle^{\\otimes n}$ at CNOT depth at most $n+\\lceil n/2\\rceil+3$ with fixed output order.",
+      "title": "Preparation depth for stabilizer states on a line"
+    },
+    "zh": {
+      "contribution": "态制备只需匹配目标稳定子数据。形式化该深度界可刻画与完整算符合成相比的深度改善。",
+      "credit": "Timothée Goubault de Brugière, Ali Javadi-Abhari, Tristan Cam, Simon Martiel, arXiv 2612.39560, version one",
+      "motivation": "直线上的稳定子态制备深度",
+      "statement": "直线上的每个 $n$ 比特稳定子态均可从 $|0\\rangle^{\\otimes n}$ 以不超过 $n+\\lceil n/2\\rceil+3$ 的 CNOT 深度制备，并保持输出顺序。",
+      "title": "直线上的稳定子态制备深度"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-145046-CCC2-LinearNearestNeighborStabilizerPreparationDepth",
+  "review_scope": {
+    "boundary_cases": "The one-wire case is allowed and uses only free local Clifford gates.",
+    "correspondence": {
+      "conclusion": "Every $n$-qubit stabilizer state on a line can be prepared from $|0\\rangle^{\\otimes n}$ at CNOT depth at most $n+\\lceil n/2\\rceil+3$ with fixed output order.",
+      "correspondence": "The Lean proposition is closed and uses ordered wires with no free relabeling. The binary stabilizer subspace of the initial state is the span of its ordered Z generators. Two Cliffords prepare the same unsigned stabilizer subspace exactly when their relative tableau preserves that subspace. Free single-qubit Paulis correct every remaining sign character.",
+      "definitions": "Use $n\\ge1$ qubits on a line, with adjacent CNOT gates in either direction. Each CNOT layer may contain only gates with disjoint supports. Count the number of CNOT layers and allow single-qubit Clifford gates at zero CNOT depth. The circuit uses exactly those wires and preserves the assigned output labels.",
+      "hypotheses": "Use $n\\ge1$ qubits on a line, with adjacent CNOT gates in either direction. Each CNOT layer may contain only gates with disjoint supports. Count the number of CNOT layers and allow single-qubit Clifford gates at zero CNOT depth. The circuit uses exactly those wires and preserves the assigned output labels.",
+      "reviewer": "site-review-Z5LG60pEFXnsCrauv50mceWAX1m2Ioro6vcnruRSEBk",
+      "scope": "Section 5, paragraph 2, stabilizer state preparation, page 33",
+      "source_statement": "Every $n$-qubit stabilizer state on a line can be prepared from $|0\\rangle^{\\otimes n}$ at CNOT depth at most $n+\\lceil n/2\\rceil+3$ with fixed output order."
+    },
+    "dependencies": "The binary stabilizer subspace of the initial state is the span of its ordered Z generators. Two Cliffords prepare the same unsigned stabilizer subspace exactly when their relative tableau preserves that subspace. Free single-qubit Paulis correct every remaining sign character.",
+    "domains": "Use $n\\ge1$ qubits on a line, with adjacent CNOT gates in either direction. Each CNOT layer may contain only gates with disjoint supports. Count the number of CNOT layers and allow single-qubit Clifford gates at zero CNOT depth. The circuit uses exactly those wires and preserves the assigned output labels.",
+    "nonvacuity": "The one-wire case is allowed and uses only free local Clifford gates.",
+    "preparer": "site-publication-c6dd630ee14a5884fd043c1ed230c7fe5cf5fec6",
+    "reviewer": "site-review-Z5LG60pEFXnsCrauv50mceWAX1m2Ioro6vcnruRSEBk",
+    "source_sha256": "a6b96131150c66af1f1a157a90c9e20b00a386ff171b01d251aa057d3ada935d",
+    "target_digest": "05c201c655d6bc0aa6554b1cbfe0e6cc113ff4c9321cb98b1c7db4b121f6bf81"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Timothée Goubault de Brugière",
+      "Ali Javadi-Abhari",
+      "Tristan Cam",
+      "Simon Martiel"
+    ],
+    "locator": "Section 5, paragraph 2, stabilizer state preparation, page 33",
+    "path": "README.md",
+    "prior_credit": "Timothée Goubault de Brugière, Ali Javadi-Abhari, Tristan Cam, Simon Martiel, arXiv 2612.39560, version one",
+    "revision": "c6dd630ee14a5884fd043c1ed230c7fe5cf5fec6",
+    "sha256": "a6b96131150c66af1f1a157a90c9e20b00a386ff171b01d251aa057d3ada935d"
+  },
+  "source_digest": "a6b96131150c66af1f1a157a90c9e20b00a386ff171b01d251aa057d3ada935d",
+  "sources": {
+    "README.md": {
+      "sha256": "a6b96131150c66af1f1a157a90c9e20b00a386ff171b01d251aa057d3ada935d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev LinePauliIndex (n : ℕ) := Fin n ⊕ Fin n\nabbrev LineTableau (n : ℕ) := Matrix (LinePauliIndex n) (LinePauliIndex n) (ZMod 2)\n\ndef lineWire {n : ℕ} : LinePauliIndex n → Fin n\n  | .inl i => i\n  | .inr i => i\n\ndef lineLocal {n : ℕ} (A : LineTableau n) : Prop :=\n  A ∈ Matrix.symplecticGroup (Fin n) (ZMod 2) ∧\n    ∀ r c, lineWire r ≠ lineWire c → A r c = 0\n\ndef lineCnot {n : ℕ} (control target : Fin n) : LineTableau n :=\n  1 + Matrix.single (Sum.inl target) (Sum.inl control) 1 +\n    Matrix.single (Sum.inr control) (Sum.inr target) 1\n\ndef lineAdjacent {n : ℕ} (control target : Fin n) : Prop :=\n  control.val + 1 = target.val ∨ target.val + 1 = control.val\n\ndef lineDisjoint {n : ℕ} (g h : Fin n × Fin n) : Prop :=\n  g.1 ≠ h.1 ∧ g.1 ≠ h.2 ∧ g.2 ≠ h.1 ∧ g.2 ≠ h.2\n\ndef lineCnotLayer {n : ℕ} (A : LineTableau n) : Prop :=\n  ∃ gates : List (Fin n × Fin n),\n    (∀ p ∈ gates, lineAdjacent p.1 p.2) ∧ gates.Pairwise lineDisjoint ∧\n      A = (gates.map (fun p => lineCnot p.1 p.2)).prod\n\ndef lineCircuit {n : ℕ} (initial : LineTableau n)\n    (steps : List (LineTableau n × LineTableau n)) : LineTableau n :=\n  steps.foldl (fun current step => step.2 * step.1 * current) initial\n\ndef lineSynthesizable {n : ℕ} (depth : ℕ) (U : LineTableau n) : Prop :=\n  ∃ initial steps, lineLocal initial ∧\n    steps.length ≤ depth ∧\n    (∀ b ∈ steps, lineCnotLayer b.1 ∧ lineLocal b.2) ∧\n    lineCircuit initial steps = U\n\ndef linePreservesZeroStateSubspace {n : ℕ} (W : LineTableau n) : Prop :=\n  W ∈ Matrix.symplecticGroup (Fin n) (ZMod 2) ∧\n    ∀ i j : Fin n, W (Sum.inl i) (Sum.inr j) = 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ U : LineTableau n,\n    U ∈ Matrix.symplecticGroup (Fin n) (ZMod 2) →\n    ∃ V W : LineTableau n, lineSynthesizable (n + (n + 1) / 2 + 3) V ∧\n      linePreservesZeroStateSubspace W ∧ V = U * W\n",
+    "state": "preparing",
+    "target_digest": "05c201c655d6bc0aa6554b1cbfe0e6cc113ff4c9321cb98b1c7db4b121f6bf81"
+  },
+  "target_id": "proposition"
+}

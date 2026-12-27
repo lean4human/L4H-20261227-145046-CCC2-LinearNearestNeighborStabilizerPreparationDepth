@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "05c201c655d6bc0aa6554b1cbfe0e6cc113ff4c9321cb98b1c7db4b121f6bf81",
-      "source": {
-        "revision": "c6dd630ee14a5884fd043c1ed230c7fe5cf5fec6",
-        "path": "README.md",
-        "sha256": "a6b96131150c66af1f1a157a90c9e20b00a386ff171b01d251aa057d3ada935d",
-        "authors": [
-          "Timothée Goubault de Brugière",
-          "Ali Javadi-Abhari",
-          "Tristan Cam",
-          "Simon Martiel"
-        ],
-        "locator": "Section 5, paragraph 2, stabilizer state preparation, page 33",
-        "prior_credit": "Timothée Goubault de Brugière, Ali Javadi-Abhari, Tristan Cam, Simon Martiel, arXiv 2612.39560, version one"
-      },
       "reading": {
         "en": {
           "statement": "Every $n$-qubit stabilizer state on a line can be prepared from $|0\\rangle^{\\otimes n}$ at CNOT depth at most $n+\\lceil n/2\\rceil+3$ with fixed output order.",
@@ -38,7 +23,46 @@
           "title": "直线上的稳定子态制备深度",
           "value": "态制备只需匹配目标稳定子数据。形式化该深度界可刻画与完整算符合成相比的深度改善。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The one-wire case is allowed and uses only free local Clifford gates.",
+        "correspondence": {
+          "conclusion": "Every $n$-qubit stabilizer state on a line can be prepared from $|0\\rangle^{\\otimes n}$ at CNOT depth at most $n+\\lceil n/2\\rceil+3$ with fixed output order.",
+          "correspondence": "The Lean proposition is closed and uses ordered wires with no free relabeling. The binary stabilizer subspace of the initial state is the span of its ordered Z generators. Two Cliffords prepare the same unsigned stabilizer subspace exactly when their relative tableau preserves that subspace. Free single-qubit Paulis correct every remaining sign character.",
+          "definitions": "Use $n\\ge1$ qubits on a line, with adjacent CNOT gates in either direction. Each CNOT layer may contain only gates with disjoint supports. Count the number of CNOT layers and allow single-qubit Clifford gates at zero CNOT depth. The circuit uses exactly those wires and preserves the assigned output labels.",
+          "hypotheses": "Use $n\\ge1$ qubits on a line, with adjacent CNOT gates in either direction. Each CNOT layer may contain only gates with disjoint supports. Count the number of CNOT layers and allow single-qubit Clifford gates at zero CNOT depth. The circuit uses exactly those wires and preserves the assigned output labels.",
+          "reviewer": "site-review-Z5LG60pEFXnsCrauv50mceWAX1m2Ioro6vcnruRSEBk",
+          "scope": "Section 5, paragraph 2, stabilizer state preparation, page 33",
+          "source_statement": "Every $n$-qubit stabilizer state on a line can be prepared from $|0\\rangle^{\\otimes n}$ at CNOT depth at most $n+\\lceil n/2\\rceil+3$ with fixed output order."
+        },
+        "dependencies": "The binary stabilizer subspace of the initial state is the span of its ordered Z generators. Two Cliffords prepare the same unsigned stabilizer subspace exactly when their relative tableau preserves that subspace. Free single-qubit Paulis correct every remaining sign character.",
+        "domains": "Use $n\\ge1$ qubits on a line, with adjacent CNOT gates in either direction. Each CNOT layer may contain only gates with disjoint supports. Count the number of CNOT layers and allow single-qubit Clifford gates at zero CNOT depth. The circuit uses exactly those wires and preserves the assigned output labels.",
+        "evidence": {
+          "audit_sha256": "9779b9211c47343acd80cd0b493e7d5430aebc5abe577b109a9e74518775442c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "870808415f10c16463460b0bec95474ebc35fd000ee2ea19f0074a37b1bafd05"
+        },
+        "nonvacuity": "The one-wire case is allowed and uses only free local Clifford gates.",
+        "preparer": "site-publication-c6dd630ee14a5884fd043c1ed230c7fe5cf5fec6",
+        "reviewer": "site-review-Z5LG60pEFXnsCrauv50mceWAX1m2Ioro6vcnruRSEBk",
+        "source_sha256": "a6b96131150c66af1f1a157a90c9e20b00a386ff171b01d251aa057d3ada935d",
+        "target_digest": "05c201c655d6bc0aa6554b1cbfe0e6cc113ff4c9321cb98b1c7db4b121f6bf81"
+      },
+      "source": {
+        "authors": [
+          "Timothée Goubault de Brugière",
+          "Ali Javadi-Abhari",
+          "Tristan Cam",
+          "Simon Martiel"
+        ],
+        "locator": "Section 5, paragraph 2, stabilizer state preparation, page 33",
+        "path": "README.md",
+        "prior_credit": "Timothée Goubault de Brugière, Ali Javadi-Abhari, Tristan Cam, Simon Martiel, arXiv 2612.39560, version one",
+        "revision": "c6dd630ee14a5884fd043c1ed230c7fe5cf5fec6",
+        "sha256": "a6b96131150c66af1f1a157a90c9e20b00a386ff171b01d251aa057d3ada935d"
+      },
+      "state": "ready",
+      "target_digest": "05c201c655d6bc0aa6554b1cbfe0e6cc113ff4c9321cb98b1c7db4b121f6bf81"
     }
   }
 }

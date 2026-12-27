@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-wire stabilizer states use no CNOT gates. The half count rounds upward at odd sizes.",
+      "clause": "claim-1",
+      "conclusion": "The chosen implementation has depth at most the wire count plus its rounded-up half plus three and prepares the prescribed state.",
+      "definitions": "The input stabilizer subspace is spanned by the Z-coordinate columns. The zero block forces their images to stay there.",
+      "dependencies": "The binary stabilizer description uses the fact that a sign character can be repaired with a product of local Pauli gates.",
+      "hypotheses": "All output wires retain their labels. Symplectic invertibility ensures the right factor preserves the entire input span.",
+      "nonvacuity": "For the all-zero state the identity witnesses both the circuit and the right factor.",
+      "quantifiers": "For every positive wire count and every target tableau, choose an implementation and a stabilizer-subspace-preserving factor.",
+      "scope_and_credit": "Theorem 6 establishes this fixed-output bound and page 33 credits the source construction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "870808415f10c16463460b0bec95474ebc35fd000ee2ea19f0074a37b1bafd05",
+  "repository": "lean4human/L4H-20261227-145046-CCC2-LinearNearestNeighborStabilizerPreparationDepth",
+  "reviewer_operation": "site-review-Z5LG60pEFXnsCrauv50mceWAX1m2Ioro6vcnruRSEBk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source preparation bound applies to every stabilizer state on a fixed labelled line, from the all-zero state. The proposed target ranges over all symplectic descriptions, and its right stabilizer factor preserves the input span of Z generators. This is precisely the freedom in choosing an unsigned tableau for the same stabilizer subspace. Local Paulis adjust arbitrary sign characters, and the equality of matrices retains fixed output labels. The natural ceiling is encoded as the successor divided by two.",
+  "source_digest": "a6b96131150c66af1f1a157a90c9e20b00a386ff171b01d251aa057d3ada935d",
+  "target_id": "proposition"
+}
